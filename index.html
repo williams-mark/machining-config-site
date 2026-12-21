@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speeds &amp; Feeds</title>
+<meta name="description" content="Speeds and feeds from manufacturer charts, in SFM, RPM, chipload and IPM, ready for Mastercam.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Speeds &amp; Feeds</h1>
+  <p class="sub">From the maker's own chart. Numbers ready for Mastercam.</p>
+</header>
+
+<main>
+  <form id="f" autocomplete="off">
+    <div class="seg" role="radiogroup" aria-label="Machine">
+      <label><input type="radio" name="machine" value="mill" checked><span>Mill</span></label>
+      <label><input type="radio" name="machine" value="lathe"><span>Lathe</span></label>
+    </div>
+
+    <label class="wide">Part number <small>(stamped on the tool or from the box)</small>
+      <input name="part" placeholder="e.g. 48550">
+    </label>
+
+    <div class="grid">
+      <label>Manufacturer <input name="maker" list="makers"></label>
+      <label>Tool type <select name="toolType"></select></label>
+      <label>Workpiece material <select name="material"></select></label>
+      <label data-show="dia">Tool diameter (in) <input name="dia" type="number" step="any" min="0" value="0.5"></label>
+      <label data-show="flutes">Flutes <input name="flutes" type="number" min="1" step="1" value="3"></label>
+      <label data-show="tpi">Threads per inch <input name="tpi" type="number" min="1" step="any" value="13"></label>
+      <label data-show="work">Workpiece diameter (in) <input name="work" type="number" step="any" min="0" value="2"></label>
+      <label>Machine max RPM <input name="maxRpm" type="number" min="0" step="1" value="10000"></label>
+    </div>
+    <datalist id="makers"></datalist>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <details id="manual">
+    <summary>Have the maker's chart in hand? Enter SFM and feed yourself</summary>
+    <div class="grid">
+      <label>SFM <input name="mSfm" type="number" step="any" min="0"></label>
+      <label><span id="mFLabel">Chipload (in/tooth)</span> <input name="mF" type="number" step="any" min="0"></label>
+    </div>
+  </details>
+
+  <section id="charts">
+    <h2>Built-in charts</h2>
+    <div id="chartList"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Starting points, not guarantees.</strong> Check every value against the manufacturer's current chart, your machine's rigidity and your setup before cutting.</p>
+</footer>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
